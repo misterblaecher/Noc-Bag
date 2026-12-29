@@ -1,0 +1,5 @@
+renderDistance:6
+simulationDistance:5
+renderClouds:false
+graphicsMode:0
+particles:2
