@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://api.mcsrvstat.us; base-uri 'none'; form-action 'none'">
+<title>Encyclopédie des mods, Noc-Bag</title>
+<meta name="description" content="Base de données des mods du serveur Noc-Bag : rôle, version, blocs, recettes et dépendances.">
+<meta name="theme-color" content="#cf171b">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/commun.js" defer></script>
+<script src="assets/js/encyclopedie.js" defer></script>
+<script src="assets/js/blocs3d.js" defer></script>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre">
+<a class="marque" href="index.html" aria-label="Noc-Bag, accueil"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#cf171b" d="M1 0h1v1h-1z"/><path fill="#cf171b" d="M2 0h1v1h-1z"/><path fill="#cf171b" d="M3 0h1v1h-1z"/><path fill="#cf171b" d="M4 0h1v1h-1z"/><path fill="#cf171b" d="M5 0h1v1h-1z"/><path fill="#cf171b" d="M6 0h1v1h-1z"/><path fill="#cf171b" d="M0 1h1v1h-1z"/><path fill="#cf171b" d="M1 1h1v1h-1z"/><path fill="#cf171b" d="M2 1h1v1h-1z"/><path fill="#cf171b" d="M3 1h1v1h-1z"/><path fill="#cf171b" d="M4 1h1v1h-1z"/><path fill="#cf171b" d="M5 1h1v1h-1z"/><path fill="#cf171b" d="M6 1h1v1h-1z"/><path fill="#cf171b" d="M7 1h1v1h-1z"/><path fill="#cf171b" d="M0 2h1v1h-1z"/><path fill="#cf171b" d="M1 2h1v1h-1z"/><path fill="#d0c3a9" d="M2 2h1v1h-1z"/><path fill="#d0c3a9" d="M3 2h1v1h-1z"/><path fill="#d0c3a9" d="M4 2h1v1h-1z"/><path fill="#d0c3a9" d="M5 2h1v1h-1z"/><path fill="#cf171b" d="M6 2h1v1h-1z"/><path fill="#cf171b" d="M7 2h1v1h-1z"/><path fill="#cf171b" d="M0 3h1v1h-1z"/><path fill="#171614" d="M1 3h1v1h-1z"/><path fill="#171614" d="M2 3h1v1h-1z"/><path fill="#171614" d="M3 3h1v1h-1z"/><path fill="#171614" d="M4 3h1v1h-1z"/><path fill="#171614" d="M5 3h1v1h-1z"/><path fill="#171614" d="M6 3h1v1h-1z"/><path fill="#cf171b" d="M7 3h1v1h-1z"/><path fill="#cf171b" d="M0 4h1v1h-1z"/><path fill="#cf171b" d="M1 4h1v1h-1z"/><path fill="#171614" d="M2 4h1v1h-1z"/><path fill="#d0c3a9" d="M3 4h1v1h-1z"/><path fill="#d0c3a9" d="M4 4h1v1h-1z"/><path fill="#171614" d="M5 4h1v1h-1z"/><path fill="#cf171b" d="M6 4h1v1h-1z"/><path fill="#cf171b" d="M7 4h1v1h-1z"/><path fill="#cf171b" d="M0 5h1v1h-1z"/><path fill="#cf171b" d="M1 5h1v1h-1z"/><path fill="#fffaf0" d="M2 5h1v1h-1z"/><path fill="#171614" d="M3 5h1v1h-1z"/><path fill="#171614" d="M4 5h1v1h-1z"/><path fill="#fffaf0" d="M5 5h1v1h-1z"/><path fill="#cf171b" d="M6 5h1v1h-1z"/><path fill="#cf171b" d="M7 5h1v1h-1z"/><path fill="#cf171b" d="M0 6h1v1h-1z"/><path fill="#cf171b" d="M1 6h1v1h-1z"/><path fill="#fffaf0" d="M2 6h1v1h-1z"/><path fill="#fffaf0" d="M3 6h1v1h-1z"/><path fill="#fffaf0" d="M4 6h1v1h-1z"/><path fill="#fffaf0" d="M5 6h1v1h-1z"/><path fill="#cf171b" d="M6 6h1v1h-1z"/><path fill="#cf171b" d="M7 6h1v1h-1z"/><path fill="#cf171b" d="M1 7h1v1h-1z"/><path fill="#cf171b" d="M2 7h1v1h-1z"/><path fill="#fffaf0" d="M3 7h1v1h-1z"/><path fill="#fffaf0" d="M4 7h1v1h-1z"/><path fill="#cf171b" d="M5 7h1v1h-1z"/><path fill="#cf171b" d="M6 7h1v1h-1z"/></svg><span>NOC-BAG<i>.</i></span></a>
+<button class="menu mono" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+<nav id="navigation" aria-label="Navigation principale"><ul><li><a class="mono" href="installation.html">Installer</a></li><li><a class="mono" href="encyclopedie.html" aria-current="page">Encyclopédie</a></li><li><a class="mono" href="carte.html">Carte</a></li><li><a class="mono" href="espace.html">Espace</a></li><li><a class="mono" href="regles.html">Règles</a></li></ul></nav>
+<a class="plein" href="#" data-discord hidden>DISCORD ↗</a>
+</header>
+<main id="contenu">
+<section class="affiche page">
+<div class="surtitre mono"><span>Noc-Bag / Encyclopédie</span><span>NeoForge 1.21.1</span></div>
+<div class="mots"><h1 class="geant">Pièces<br>&amp; mods.</h1><p class="accroche">Une fiche technique par mod, tirée des fichiers du serveur.</p></div>
+<div class="figure" data-figure="engrenages" data-angle="-0.45" aria-hidden="true"><canvas></canvas></div>
+<div class="tourner" role="group" aria-label="Orienter l’illustration"><span class="mono">Tourner<br>le modèle</span><button type="button" data-tour="-1" aria-label="Tourner à gauche">↶</button><button type="button" data-tour="1" aria-label="Tourner à droite">↷</button><button type="button" data-recentrer aria-label="Revenir à la vue de départ">⌖</button></div>
+</section>
+<section class="section" aria-label="Base de données">
+<ul class="pupitre" aria-label="Filtrer par catégorie"></ul>
+<search class="recherche">
+<label><span class="mono">Rechercher un mod ou un bloc</span><input id="q" type="search" placeholder="canon, turbine, train…" autocomplete="off" spellcheck="false"></label>
+<label><span class="mono">Trier par</span><select id="tri"><option value="nom">Nom</option><option value="blocs">Nombre de blocs</option><option value="recettes">Nombre de recettes</option></select></label>
+</search>
+<p id="bilan" class="mono" role="status">Chargement des fiches…</p>
+<div class="base">
+<article class="fiche" aria-label="Fiche du mod"></article>
+<ul class="registre" aria-label="Mods"></ul>
+</div>
+<noscript><p class="avis">L’encyclopédie a besoin de JavaScript pour s’afficher.</p></noscript>
+</section>
+</main>
+<footer class="pied grain">
+<div class="rang"><strong class="nom">Noc-Bag.</strong><a class="bouton noir" href="installation.html">Rejoindre le serveur <span aria-hidden="true">→</span></a></div>
+<div class="fin"><span>Minecraft 1.21.1 / NeoForge / Whitelist</span><span>Site de joueurs, sans lien avec Mojang ni Microsoft</span><a href="#contenu">Retour en haut ↑</a></div>
+</footer>
+</body>
+</html>

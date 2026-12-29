@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://api.mcsrvstat.us; base-uri 'none'; form-action 'none'">
+<title>Programme spatial, Noc-Bag</title>
+<meta name="description" content="Préparer un vol vers la Lune, Mars, Vénus ou Mercure sur le serveur Noc-Bag avec Create et Northstar.">
+<meta name="theme-color" content="#cf171b">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/commun.js" defer></script>
+<script src="assets/js/espace.js" defer></script>
+<script src="assets/js/blocs3d.js" defer></script>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre">
+<a class="marque" href="index.html" aria-label="Noc-Bag, accueil"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#cf171b" d="M1 0h1v1h-1z"/><path fill="#cf171b" d="M2 0h1v1h-1z"/><path fill="#cf171b" d="M3 0h1v1h-1z"/><path fill="#cf171b" d="M4 0h1v1h-1z"/><path fill="#cf171b" d="M5 0h1v1h-1z"/><path fill="#cf171b" d="M6 0h1v1h-1z"/><path fill="#cf171b" d="M0 1h1v1h-1z"/><path fill="#cf171b" d="M1 1h1v1h-1z"/><path fill="#cf171b" d="M2 1h1v1h-1z"/><path fill="#cf171b" d="M3 1h1v1h-1z"/><path fill="#cf171b" d="M4 1h1v1h-1z"/><path fill="#cf171b" d="M5 1h1v1h-1z"/><path fill="#cf171b" d="M6 1h1v1h-1z"/><path fill="#cf171b" d="M7 1h1v1h-1z"/><path fill="#cf171b" d="M0 2h1v1h-1z"/><path fill="#cf171b" d="M1 2h1v1h-1z"/><path fill="#d0c3a9" d="M2 2h1v1h-1z"/><path fill="#d0c3a9" d="M3 2h1v1h-1z"/><path fill="#d0c3a9" d="M4 2h1v1h-1z"/><path fill="#d0c3a9" d="M5 2h1v1h-1z"/><path fill="#cf171b" d="M6 2h1v1h-1z"/><path fill="#cf171b" d="M7 2h1v1h-1z"/><path fill="#cf171b" d="M0 3h1v1h-1z"/><path fill="#171614" d="M1 3h1v1h-1z"/><path fill="#171614" d="M2 3h1v1h-1z"/><path fill="#171614" d="M3 3h1v1h-1z"/><path fill="#171614" d="M4 3h1v1h-1z"/><path fill="#171614" d="M5 3h1v1h-1z"/><path fill="#171614" d="M6 3h1v1h-1z"/><path fill="#cf171b" d="M7 3h1v1h-1z"/><path fill="#cf171b" d="M0 4h1v1h-1z"/><path fill="#cf171b" d="M1 4h1v1h-1z"/><path fill="#171614" d="M2 4h1v1h-1z"/><path fill="#d0c3a9" d="M3 4h1v1h-1z"/><path fill="#d0c3a9" d="M4 4h1v1h-1z"/><path fill="#171614" d="M5 4h1v1h-1z"/><path fill="#cf171b" d="M6 4h1v1h-1z"/><path fill="#cf171b" d="M7 4h1v1h-1z"/><path fill="#cf171b" d="M0 5h1v1h-1z"/><path fill="#cf171b" d="M1 5h1v1h-1z"/><path fill="#fffaf0" d="M2 5h1v1h-1z"/><path fill="#171614" d="M3 5h1v1h-1z"/><path fill="#171614" d="M4 5h1v1h-1z"/><path fill="#fffaf0" d="M5 5h1v1h-1z"/><path fill="#cf171b" d="M6 5h1v1h-1z"/><path fill="#cf171b" d="M7 5h1v1h-1z"/><path fill="#cf171b" d="M0 6h1v1h-1z"/><path fill="#cf171b" d="M1 6h1v1h-1z"/><path fill="#fffaf0" d="M2 6h1v1h-1z"/><path fill="#fffaf0" d="M3 6h1v1h-1z"/><path fill="#fffaf0" d="M4 6h1v1h-1z"/><path fill="#fffaf0" d="M5 6h1v1h-1z"/><path fill="#cf171b" d="M6 6h1v1h-1z"/><path fill="#cf171b" d="M7 6h1v1h-1z"/><path fill="#cf171b" d="M1 7h1v1h-1z"/><path fill="#cf171b" d="M2 7h1v1h-1z"/><path fill="#fffaf0" d="M3 7h1v1h-1z"/><path fill="#fffaf0" d="M4 7h1v1h-1z"/><path fill="#cf171b" d="M5 7h1v1h-1z"/><path fill="#cf171b" d="M6 7h1v1h-1z"/></svg><span>NOC-BAG<i>.</i></span></a>
+<button class="menu mono" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+<nav id="navigation" aria-label="Navigation principale"><ul><li><a class="mono" href="installation.html">Installer</a></li><li><a class="mono" href="encyclopedie.html">Encyclopédie</a></li><li><a class="mono" href="carte.html">Carte</a></li><li><a class="mono" href="espace.html" aria-current="page">Espace</a></li><li><a class="mono" href="regles.html">Règles</a></li></ul></nav>
+<a class="plein" href="#" data-discord hidden>DISCORD ↗</a>
+</header>
+<main id="contenu">
+<section class="affiche page">
+<div class="surtitre mono"><span>Noc-Bag / Programme spatial</span><span>NeoForge 1.21.1</span></div>
+<div class="mots"><h1 class="geant">Quitte<br>la Terre.</h1><p class="accroche">Quatre astres où se poser, une fusée à construire toi-même.</p></div>
+<div class="figure" data-figure="alunissage" data-angle="-0.5" aria-hidden="true"><canvas></canvas></div>
+<div class="tourner" role="group" aria-label="Orienter l’illustration"><span class="mono">Tourner<br>le modèle</span><button type="button" data-tour="-1" aria-label="Tourner à gauche">↶</button><button type="button" data-tour="1" aria-label="Tourner à droite">↷</button><button type="button" data-recentrer aria-label="Revenir à la vue de départ">⌖</button></div>
+</section>
+<section class="section noire" aria-label="Destinations">
+<div class="systeme">
+<div class="orbites" role="group" aria-label="Choisir une destination"><svg viewBox="0 0 600 600" aria-hidden="true"><g fill="none" stroke="#f1e7d2"><circle cx="300" cy="300" r="92" stroke-width="1.5"/><circle cx="300" cy="300" r="148" stroke-width="1.5"/><circle cx="300" cy="300" r="206" stroke-width="1.5"/><circle cx="300" cy="300" r="272" stroke-width="1.5"/><circle cx="445.7" cy="445.7" r="46"/><path d="M300 0V600M0 300H600" opacity=".28"/></g><circle cx="300" cy="300" r="44" fill="#cf171b"/><circle cx="445.7" cy="445.7" r="19" fill="#847969"/></svg><button type="button" class="astre a-mercure" data-astre="mercure" aria-pressed="false"><span>Mercure</span></button><button type="button" class="astre a-venus" data-astre="venus" aria-pressed="false"><span>Vénus</span></button><button type="button" class="astre a-lune" data-astre="lune" aria-pressed="false"><span>La Lune</span></button><button type="button" class="astre a-mars" data-astre="mars" aria-pressed="false"><span>Mars</span></button></div>
+<article id="astre" aria-live="polite"><h2>La Lune</h2><p></p><dl class="mesures"></dl></article>
+</div>
+</section>
+<section class="section">
+<div class="titre"><div><span class="mono">01 / Plan de vol</span><h2>Sept points<br>à cocher.</h2></div><p>De l’observation au décollage, avec Create et Northstar.</p></div>
+<ol class="etapes">
+<li><div><h3>Observe le ciel</h3><p>Fabrique un télescope et utilise-le de nuit, avec du papier, pour relever les planètes.</p></div></li>
+<li><div><h3>Équipe-toi pour respirer</h3><p>Remplis ta combinaison avec un remplisseur d’oxygène. Sans oxygène, la visite sera courte.</p></div></li>
+<li><div><h3>Construis la fusée</h3><p>Il lui faut des propulseurs, au moins un réservoir, un siège, des commandes et une station de lancement. Plus elle est lourde, plus il faut de propulseurs.</p></div></li>
+<li><div><h3>Fais le plein</h3><p>Northstar accepte les hydrocarbures, l’hydrogène et le méthane. Le kérosène, le diesel, l’essence et le naphta de <a href="encyclopedie.html#tfmg">The Factory Must Grow</a> sont aussi prévus.</p></div></li>
+<li><div><h3>Protège-la de la chaleur</h3><p>Les blocs métalliques augmentent la protection thermique. La station t’indique ce qu’il te faut pour la destination choisie.</p></div></li>
+<li><div><h3>Ajoute un navigateur pour les planètes</h3><p>Le navigateur interplanétaire est obligatoire pour Mars, Vénus et Mercure. La Lune s’en passe.</p></div></li>
+<li><div><h3>Colle tout, puis décolle</h3><p>Assemble la structure avec de la super glue, choisis la destination à la station, installe-toi et lance le compte à rebours. À l’arrivée, freine avec les commandes.</p></div></li>
+</ol>
+</section>
+</main>
+<footer class="pied grain">
+<div class="rang"><strong class="nom">Noc-Bag.</strong><a class="bouton noir" href="installation.html">Rejoindre le serveur <span aria-hidden="true">→</span></a></div>
+<div class="fin"><span>Minecraft 1.21.1 / NeoForge / Whitelist</span><span>Site de joueurs, sans lien avec Mojang ni Microsoft</span><a href="#contenu">Retour en haut ↑</a></div>
+</footer>
+</body>
+</html>

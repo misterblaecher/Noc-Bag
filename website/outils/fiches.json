@@ -1,0 +1,321 @@
+{
+ "categories": {
+  "mecanique": "Mécanique",
+  "industrie": "Industrie",
+  "logistique": "Logistique",
+  "transport": "Transport",
+  "aero": "Aéronautique",
+  "spatial": "Spatial",
+  "armement": "Armement",
+  "monde": "Monde",
+  "confort": "Confort",
+  "perf": "Performance",
+  "admin": "Serveur",
+  "biblio": "Bibliothèque"
+ },
+ "mods": {
+  "create": {
+   "cat": "mecanique",
+   "role": "Le cœur du serveur. Des arbres, des engrenages et des courroies transmettent une force de rotation à des machines que tu assembles toi-même.",
+   "essai": "Une roue à eau reliée à une presse mécanique : ta première plaque de fer sans enclume."
+  },
+  "create_connected": {
+   "cat": "mecanique",
+   "role": "Ajoute les pièces qui manquent souvent à Create : boîtes de vitesses, embrayages et variantes de blocs existants."
+  },
+  "copycats": {
+   "cat": "mecanique",
+   "role": "Des blocs qui prennent l'apparence d'un autre matériau, dans des dizaines de formes, pour habiller les machines.",
+   "essai": "Cache tes arbres de transmission derrière une façade en pierre."
+  },
+  "create_dragons_plus": {
+   "cat": "mecanique",
+   "role": "Socle commun des extensions DragonsPlus, avec quelques blocs et traitements en plus."
+  },
+  "create_enchantment_industry": {
+   "cat": "mecanique",
+   "role": "Automatise l'expérience et l'enchantement : l'XP devient un liquide que tes machines pompent et utilisent.",
+   "essai": "Relie une ferme à mobs à une réserve d'XP liquide."
+  },
+  "createcobblestone": {
+   "cat": "mecanique",
+   "role": "Un bloc qui produit de la pierre taillée brute avec de la force mécanique, bien plus léger pour le serveur qu'un générateur classique."
+  },
+  "createfastschematiccannon": {
+   "cat": "mecanique",
+   "role": "Accélère le canon à schémas de Create et supprime son délai côté serveur."
+  },
+  "createcollisionfix": {
+   "cat": "perf",
+   "role": "Corrige un plantage serveur de Create 6.0.10 lié aux collisions des mécanismes.",
+   "cote": "serveur"
+  },
+  "tfmg": {
+   "cat": "industrie",
+   "role": "L'âge de l'acier, du pétrole et de l'électricité : hauts fourneaux, raffinage, moteurs et câblage.",
+   "essai": "Monte un haut fourneau pour produire ton premier acier.",
+   "nom": "Create: The Factory Must Grow"
+  },
+  "create_power_loader": {
+   "cat": "industrie",
+   "role": "Des chargeurs de chunks alimentés par rotation : ton usine continue de tourner quand tu t'éloignes."
+  },
+  "numismatics": {
+   "cat": "logistique",
+   "role": "Une monnaie en pièces, des comptes et des distributeurs pour faire du commerce entre joueurs.",
+   "essai": "Pose un dépôt payant devant ton atelier."
+  },
+  "cmpackagecouriers": {
+   "cat": "logistique",
+   "role": "De nouvelles façons de livrer les colis de Create, jusque dans les mains d'un joueur."
+  },
+  "sophisticatedbackpacks": {
+   "cat": "logistique",
+   "role": "Des sacs à dos que l'on améliore : filtres, ramassage automatique, artisanat, réservoirs."
+  },
+  "sophisticatedbackpackscreateintegration": {
+   "cat": "logistique",
+   "role": "Fait fonctionner les sacs à dos sur les mécanismes mobiles de Create."
+  },
+  "railways": {
+   "cat": "transport",
+   "role": "Étend les trains de Create : nouvelles voies, bogies, aiguillages et décors ferroviaires.",
+   "essai": "Construis une voie étroite pour ta mine.",
+   "nom": "Create: Steam 'n' Rails"
+  },
+  "create_hypertube": {
+   "cat": "transport",
+   "role": "Des tubes pneumatiques qui propulsent les joueurs d'un point à l'autre.",
+   "essai": "Relie ta base à la gare en quelques secondes."
+  },
+  "waystones": {
+   "cat": "transport",
+   "role": "Des pierres de téléportation : active-les une fois pour y revenir ensuite."
+  },
+  "spawnstones": {
+   "cat": "transport",
+   "role": "Permet de réapparaître à n'importe quelle pierre de téléportation déjà découverte."
+  },
+  "waystonessable": {
+   "cat": "transport",
+   "role": "Fait fonctionner les pierres de téléportation posées sur un vaisseau en mouvement."
+  },
+  "aeronautics_bundled": {
+   "cat": "aero",
+   "role": "Transforme tes constructions en véhicules soumis à la physique : avions, dirigeables, voitures.",
+   "essai": "Commence petit : une nacelle, un ballon, une hélice.",
+   "nom": "Create Aeronautics",
+   "modules": [
+    "simulated",
+    "aeronautics",
+    "offroad"
+   ]
+  },
+  "sable": {
+   "cat": "aero",
+   "role": "Le moteur physique qui donne poids, inertie et collisions aux structures mobiles."
+  },
+  "aeroworks": {
+   "cat": "aero",
+   "role": "Pupitres, manche à balai, gyroscope et servomoteurs pour piloter finement un appareil."
+  },
+  "createpropulsion": {
+   "cat": "aero",
+   "role": "Propulseurs à carburant, à poudre ou ioniques, ailes et réservoirs en platine.",
+   "essai": "Un propulseur vectoriel suffit pour orienter un petit appareil.",
+   "nom": "Create Propulsion"
+  },
+  "createthrusters_bundled": {
+   "cat": "aero",
+   "role": "Gros coffret d'équipements pour véhicules : propulseurs, caméras, tablette et automatisation par scripts.",
+   "nom": "Create Gadgets & Gizmos",
+   "modules": [
+    "createthrusters",
+    "gadgetsngizmos"
+   ]
+  },
+  "aeronautics_utility_objects": {
+   "cat": "aero",
+   "role": "Joints universels et liaisons hydrauliques pour transmettre le mouvement entre deux structures volantes.",
+   "nom": "Transmission & Linkage"
+  },
+  "aeronautics_curios_compat": {
+   "cat": "aero",
+   "role": "Permet de porter les lunettes d'aviateur dans un emplacement d'accessoire et d'utiliser la commande à distance.",
+   "nom": "Aeronautics Curios Compat"
+  },
+  "portable_engine_liquid_fuel": {
+   "cat": "aero",
+   "role": "Le moteur portable d'Aeronautics accepte aussi les carburants liquides.",
+   "nom": "Portable Engine Liquid Fuel"
+  },
+  "climbable_ropes": {
+   "cat": "aero",
+   "role": "Grimpe aux cordes suspendues à mains nues ou glisse le long d'un câble avec une clé.",
+   "nom": "Climbable Ropes"
+  },
+  "aeronauticcrew": {
+   "cat": "aero",
+   "role": "Un équipage pour tes vaisseaux : artilleurs, chargeurs, réparateurs et radio de bord."
+  },
+  "sablexaeromaps": {
+   "cat": "aero",
+   "role": "Affiche les vaisseaux et véhicules, bloc par bloc, sur la carte de Xaero.",
+   "cote": "client"
+  },
+  "northstar": {
+   "cat": "spatial",
+   "role": "Le programme spatial : assemble une fusée avec Create, fais le plein et pose-toi sur la Lune, Mars, Vénus ou Mercure.",
+   "essai": "Fabrique un télescope et observe le ciel de nuit."
+  },
+  "createbigcannons": {
+   "cat": "armement",
+   "role": "De l'artillerie à construire pièce par pièce : fonderie, tubes, obus, fusées et affûts.",
+   "essai": "Coule un premier canon en fonte et tire loin de ta base."
+  },
+  "gunforcreate": {
+   "cat": "armement",
+   "role": "Des armes à feu fabriquées avec les machines de Create.",
+   "nom": "GunForCreate"
+  },
+  "warforcreate": {
+   "cat": "armement",
+   "role": "Factions, déclarations de guerre et villageois soldats à qui tu donnes des ordres.",
+   "essai": "Donne un casque de soldat à un villageois.",
+   "nom": "WarForCreate"
+  },
+  "aeroworld": {
+   "cat": "monde",
+   "role": "Un monde à étages : la surface en bas, puis des couches d'îles célestes de plus en plus hautes."
+  },
+  "physical_structures": {
+   "cat": "monde",
+   "role": "Permet au monde de générer des structures déjà soumises à la physique. Nécessaire à AeroWorld.",
+   "nom": "Physical Structures"
+  },
+  "cottonly": {
+   "cat": "monde",
+   "role": "Une plante à coton à cultiver pour obtenir de la ficelle et de la laine."
+  },
+  "smarterfarmers": {
+   "cat": "monde",
+   "role": "Des villageois fermiers plus malins, qui respectent les cultures."
+  },
+  "jei": {
+   "cat": "confort",
+   "role": "Toutes les recettes du jeu, y compris celles des machines. À garder ouvert en permanence.",
+   "essai": "Passe la souris sur un objet et appuie sur R pour sa recette, U pour ses usages."
+  },
+  "jade": {
+   "cat": "confort",
+   "role": "Affiche le nom et l'état du bloc que tu regardes."
+  },
+  "jade_waystones": {
+   "cat": "confort",
+   "role": "Montre le nom d'une pierre de téléportation et si tu l'as déjà découverte.",
+   "nom": "Jade : Waystones"
+  },
+  "voicechat": {
+   "cat": "confort",
+   "role": "Un chat vocal de proximité : on t'entend selon la distance.",
+   "essai": "Ouvre le menu avec V pour choisir ton micro."
+  },
+  "curios": {
+   "cat": "confort",
+   "role": "Ajoute des emplacements d'accessoires à l'inventaire, utilisés par plusieurs mods."
+  },
+  "xaeroworldmap": {
+   "cat": "confort",
+   "role": "Une carte plein écran qui se dessine au fil de ton exploration.",
+   "essai": "Appuie sur M pour l'ouvrir.",
+   "cote": "client"
+  },
+  "sodium": {
+   "cat": "perf",
+   "role": "Remplace le moteur de rendu du jeu pour gagner beaucoup d'images par seconde.",
+   "cote": "client"
+  },
+  "distanthorizons": {
+   "cat": "perf",
+   "role": "Dessine le relief lointain en version simplifiée. Fourni avec les profils Normal et Ultra."
+  },
+  "lithium": {
+   "cat": "perf",
+   "role": "Allège les calculs du jeu sans rien changer à son comportement."
+  },
+  "ferritecore": {
+   "cat": "perf",
+   "role": "Réduit la mémoire utilisée par le jeu."
+  },
+  "modernfix": {
+   "cat": "perf",
+   "role": "Accélère le démarrage et corrige des lenteurs du jeu moddé."
+  },
+  "automodpack": {
+   "cat": "admin",
+   "role": "Télécharge et met à jour tous les autres mods quand tu rejoins le serveur. Le seul à installer à la main."
+  },
+  "ftbbackups3": {
+   "cat": "admin",
+   "role": "Sauvegarde automatiquement le monde pendant que le serveur tourne.",
+   "deps": [
+    "ftblibrary"
+   ]
+  },
+  "chunky": {
+   "cat": "admin",
+   "role": "Génère le terrain à l'avance pour éviter les ralentissements en exploration.",
+   "cote": "serveur"
+  },
+  "spark": {
+   "cat": "admin",
+   "role": "Mesure les performances du serveur pour trouver ce qui ralentit."
+  },
+  "worldedit": {
+   "cat": "admin",
+   "role": "Édition de terrain en masse, réservée aux administrateurs."
+  },
+  "architectury": {
+   "cat": "biblio",
+   "role": "Outils communs aux mods multiplateformes."
+  },
+  "balm": {
+   "cat": "biblio",
+   "role": "Socle des mods de BlayTheNinth, dont Waystones."
+  },
+  "geckolib": {
+   "cat": "biblio",
+   "role": "Moteur d'animations 3D."
+  },
+  "mezz_config": {
+   "cat": "biblio",
+   "role": "Gestion des réglages de JEI."
+  },
+  "moonlight": {
+   "cat": "biblio",
+   "role": "Socle commun de plusieurs mods, dont Smarter Farmers."
+  },
+  "ritchiesprojectilelib": {
+   "cat": "biblio",
+   "role": "Calcul des projectiles à longue portée, pour Create Big Cannons."
+  },
+  "sophisticatedcore": {
+   "cat": "biblio",
+   "role": "Socle des sacs à dos Sophisticated."
+  },
+  "titamlib": {
+   "cat": "biblio",
+   "role": "Socle des mods de Titam."
+  },
+  "ftblibrary": {
+   "cat": "biblio",
+   "role": "Socle des mods FTB, dont les sauvegardes."
+  },
+  "cbc_autotarget": {
+   "cat": "armement",
+   "nom": "Create: Guardian-Shooter",
+   "role": "Visée automatique pour les canons montés, avec des filtres pour choisir les cibles. Fonctionne aussi sur les vaisseaux d'Aeronautics.",
+   "essai": "Protège l'entrée de ta base avec un canon automatique."
+  }
+ }
+}

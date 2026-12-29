@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://api.mcsrvstat.us; base-uri 'none'; form-action 'none'">
+<title>Installer le jeu, Noc-Bag</title>
+<meta name="description" content="Guide d’installation du serveur Noc-Bag avec AutoModpack, selon le profil Léger, Normal ou Ultra.">
+<meta name="theme-color" content="#cf171b">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/commun.js" defer></script>
+<script src="assets/js/installation.js" defer></script>
+<script src="assets/js/blocs3d.js" defer></script>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre">
+<a class="marque" href="index.html" aria-label="Noc-Bag, accueil"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#cf171b" d="M1 0h1v1h-1z"/><path fill="#cf171b" d="M2 0h1v1h-1z"/><path fill="#cf171b" d="M3 0h1v1h-1z"/><path fill="#cf171b" d="M4 0h1v1h-1z"/><path fill="#cf171b" d="M5 0h1v1h-1z"/><path fill="#cf171b" d="M6 0h1v1h-1z"/><path fill="#cf171b" d="M0 1h1v1h-1z"/><path fill="#cf171b" d="M1 1h1v1h-1z"/><path fill="#cf171b" d="M2 1h1v1h-1z"/><path fill="#cf171b" d="M3 1h1v1h-1z"/><path fill="#cf171b" d="M4 1h1v1h-1z"/><path fill="#cf171b" d="M5 1h1v1h-1z"/><path fill="#cf171b" d="M6 1h1v1h-1z"/><path fill="#cf171b" d="M7 1h1v1h-1z"/><path fill="#cf171b" d="M0 2h1v1h-1z"/><path fill="#cf171b" d="M1 2h1v1h-1z"/><path fill="#d0c3a9" d="M2 2h1v1h-1z"/><path fill="#d0c3a9" d="M3 2h1v1h-1z"/><path fill="#d0c3a9" d="M4 2h1v1h-1z"/><path fill="#d0c3a9" d="M5 2h1v1h-1z"/><path fill="#cf171b" d="M6 2h1v1h-1z"/><path fill="#cf171b" d="M7 2h1v1h-1z"/><path fill="#cf171b" d="M0 3h1v1h-1z"/><path fill="#171614" d="M1 3h1v1h-1z"/><path fill="#171614" d="M2 3h1v1h-1z"/><path fill="#171614" d="M3 3h1v1h-1z"/><path fill="#171614" d="M4 3h1v1h-1z"/><path fill="#171614" d="M5 3h1v1h-1z"/><path fill="#171614" d="M6 3h1v1h-1z"/><path fill="#cf171b" d="M7 3h1v1h-1z"/><path fill="#cf171b" d="M0 4h1v1h-1z"/><path fill="#cf171b" d="M1 4h1v1h-1z"/><path fill="#171614" d="M2 4h1v1h-1z"/><path fill="#d0c3a9" d="M3 4h1v1h-1z"/><path fill="#d0c3a9" d="M4 4h1v1h-1z"/><path fill="#171614" d="M5 4h1v1h-1z"/><path fill="#cf171b" d="M6 4h1v1h-1z"/><path fill="#cf171b" d="M7 4h1v1h-1z"/><path fill="#cf171b" d="M0 5h1v1h-1z"/><path fill="#cf171b" d="M1 5h1v1h-1z"/><path fill="#fffaf0" d="M2 5h1v1h-1z"/><path fill="#171614" d="M3 5h1v1h-1z"/><path fill="#171614" d="M4 5h1v1h-1z"/><path fill="#fffaf0" d="M5 5h1v1h-1z"/><path fill="#cf171b" d="M6 5h1v1h-1z"/><path fill="#cf171b" d="M7 5h1v1h-1z"/><path fill="#cf171b" d="M0 6h1v1h-1z"/><path fill="#cf171b" d="M1 6h1v1h-1z"/><path fill="#fffaf0" d="M2 6h1v1h-1z"/><path fill="#fffaf0" d="M3 6h1v1h-1z"/><path fill="#fffaf0" d="M4 6h1v1h-1z"/><path fill="#fffaf0" d="M5 6h1v1h-1z"/><path fill="#cf171b" d="M6 6h1v1h-1z"/><path fill="#cf171b" d="M7 6h1v1h-1z"/><path fill="#cf171b" d="M1 7h1v1h-1z"/><path fill="#cf171b" d="M2 7h1v1h-1z"/><path fill="#fffaf0" d="M3 7h1v1h-1z"/><path fill="#fffaf0" d="M4 7h1v1h-1z"/><path fill="#cf171b" d="M5 7h1v1h-1z"/><path fill="#cf171b" d="M6 7h1v1h-1z"/></svg><span>NOC-BAG<i>.</i></span></a>
+<button class="menu mono" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+<nav id="navigation" aria-label="Navigation principale"><ul><li><a class="mono" href="installation.html" aria-current="page">Installer</a></li><li><a class="mono" href="encyclopedie.html">Encyclopédie</a></li><li><a class="mono" href="carte.html">Carte</a></li><li><a class="mono" href="espace.html">Espace</a></li><li><a class="mono" href="regles.html">Règles</a></li></ul></nav>
+<a class="plein" href="#" data-discord hidden>DISCORD ↗</a>
+</header>
+<main id="contenu">
+<section class="affiche page">
+<div class="surtitre mono"><span>Noc-Bag / Installation</span><span>NeoForge 1.21.1</span></div>
+<div class="mots"><h1 class="geant">Monte<br>à bord.</h1><p class="accroche">Minecraft Java, une place sur la whitelist, et six étapes.</p></div>
+<div class="figure" data-figure="livraison" data-angle="-0.55" aria-hidden="true"><canvas></canvas></div>
+<div class="tourner" role="group" aria-label="Orienter l’illustration"><span class="mono">Tourner<br>le modèle</span><button type="button" data-tour="-1" aria-label="Tourner à gauche">↶</button><button type="button" data-tour="1" aria-label="Tourner à droite">↷</button><button type="button" data-recentrer aria-label="Revenir à la vue de départ">⌖</button></div>
+</section>
+<section class="section">
+<div class="titre"><div><span class="mono">01 / Profil</span><h2>Quel PC<br>as-tu ?</h2></div><p>Ton choix adapte les étapes et les réglages plus bas.</p></div>
+<fieldset class="choix"><legend class="sr">Profil graphique</legend><div class="cartes">
+<label class="carte"><span class="haut mono"><span>Performance</span><input type="radio" name="profil" id="leger"></span><span class="nom">Léger.</span><p>PC portable ou machine ancienne. Priorité à la fluidité.</p><ul class="etiquettes"><li>6 chunks</li><li>4 Go RAM</li></ul></label>
+<label class="carte"><span class="haut mono"><span>Équilibre</span><input type="radio" name="profil" id="normal" checked></span><span class="nom">Normal.</span><p>La plupart des PC. Le relief se voit au loin.</p><ul class="etiquettes"><li>10 chunks</li><li>6 Go RAM</li></ul></label>
+<label class="carte"><span class="haut mono"><span>Immersion</span><input type="radio" name="profil" id="ultra"></span><span class="nom">Ultra.</span><p>Bonne carte graphique. Grande distance et shader fourni.</p><ul class="etiquettes"><li>16 chunks</li><li>8 Go RAM</li></ul></label>
+</div></fieldset>
+</section>
+<section class="section">
+<div class="titre"><div><span class="mono">02 / Montage</span><h2>Les six<br>étapes.</h2></div><p><span data-profil="leger">Pour le profil Léger.</span><span data-profil="normal">Pour le profil Normal.</span><span data-profil="ultra">Pour le profil Ultra.</span></p></div>
+<div class="duo large">
+<ol class="etapes" id="etapes">
+<li><div><h3>Demande l’accès à la whitelist</h3>
+<p>Sans whitelist, le serveur refuse la connexion. <span data-discord hidden><a href="#">Demande ta place sur le Discord</a> avec ton pseudo Minecraft exact.</span><span data-sans-discord>Le Discord du serveur ouvre bientôt, le lien apparaîtra ici. Prépare ton pseudo Minecraft exact.</span></p></div></li>
+<li><div><h3>Crée une installation NeoForge 1.21.1</h3>
+<p>Le plus simple est un lanceur qui s’en charge, comme <a href="https://modrinth.com/app">Modrinth App</a> ou <a href="https://prismlauncher.org/">Prism Launcher</a>. Crée une instance neuve avec Minecraft 1.21.1 et NeoForge 21.1.269, la version du serveur.</p>
+<p>Avec le lanceur officiel, passe par <a href="https://neoforged.net/">l’installateur NeoForge</a>. Il a besoin de Java 21 pour s’ouvrir.</p></div></li>
+<li><div><h3>Ajoute AutoModpack</h3>
+<p>Télécharge <a href="https://modrinth.com/mod/automodpack/versions">AutoModpack 5.0.0-rc.3 pour NeoForge 1.21.1</a> et place le fichier dans le dossier <code>mods</code> de cette installation. N’ajoute aucun autre mod.</p></div></li>
+<li><div><h3>Règle la mémoire</h3>
+<p><span data-profil="leger">Alloue 4 Go au jeu dans les réglages du lanceur.</span><span data-profil="normal">Alloue 6 Go au jeu dans les réglages du lanceur.</span><span data-profil="ultra">Alloue 8 Go au jeu dans les réglages du lanceur.</span> Garde au moins 4 Go libres pour Windows.</p></div></li>
+<li><div><h3>Rejoins le serveur et choisis ton profil</h3>
+<p>Lance le jeu, ouvre Multijoueur et ajoute l’adresse du serveur. À la première connexion, AutoModpack affiche la liste des mods à télécharger. Avant de valider :</p>
+<ul>
+<li data-profil="leger">décoche <b>Normal</b> et laisse <b>Ultra</b> décoché ;</li>
+<li data-profil="normal">garde <b>Normal</b> coché, c’est le choix par défaut ;</li>
+<li data-profil="ultra">garde <b>Normal</b> coché et coche aussi <b>Ultra</b> ;</li>
+<li>appuie sur Installer, puis relance le jeu quand il te le demande.</li>
+</ul></div></li>
+<li><div><h3>Ajuste les réglages vidéo</h3>
+<p>Dans Options, puis Vidéo, recopie la colonne rouge du tableau.</p>
+<p class="avis" data-profil="normal ultra">Distant Horizons dessine le relief lointain petit à petit. Les premières minutes sont plus lentes, c’est normal.</p>
+<p class="avis" data-profil="ultra">Le shader Complementary Unbound est bien téléchargé, mais le pack ne contient pas encore de mod pour l’activer. Pour l’instant, Ultra apporte surtout une plus grande distance d’affichage.</p></div></li>
+</ol>
+<aside class="encart grain colle"><span class="mono">Adresse du serveur</span><h3>Étape<br>cinq.</h3><div class="adresse" data-adresse><strong>Adresse bientôt disponible</strong><button type="button" hidden aria-live="polite">Copier</button></div><p class="etat" data-etat><span class="voyant" aria-hidden="true"></span><span role="status">Lecture de l’état du serveur…</span></p><p>Un souci pendant l’installation ? <a href="regles.html#questions">Les réponses sont ici.</a></p></aside>
+</div>
+</section>
+<section class="section">
+<div class="titre"><div><span class="mono">03 / Réglages vidéo</span><h2>À recopier<br>en jeu.</h2></div><p>Des valeurs de départ. Monte ou descends selon ta fluidité.</p></div>
+<div class="tableau" tabindex="0" role="region" aria-label="Réglages conseillés"><table>
+<thead><tr><th scope="col">Réglage</th><th scope="col" class="t-leger">Léger</th><th scope="col" class="t-normal">Normal</th><th scope="col" class="t-ultra">Ultra</th></tr></thead>
+<tbody><tr><th scope="row">Distance d’affichage</th><td class="t-leger">6 chunks</td><td class="t-normal">10 chunks</td><td class="t-ultra">16 chunks</td></tr><tr><th scope="row">Distance de simulation</th><td class="t-leger">5 chunks</td><td class="t-normal">6 chunks</td><td class="t-ultra">8 chunks</td></tr><tr><th scope="row">Graphismes</th><td class="t-leger">Rapides</td><td class="t-normal">Détaillés</td><td class="t-ultra">Détaillés</td></tr><tr><th scope="row">Nuages</th><td class="t-leger">Désactivés</td><td class="t-normal">Rapides</td><td class="t-ultra">Détaillés</td></tr><tr><th scope="row">Particules</th><td class="t-leger">Minimales</td><td class="t-normal">Réduites</td><td class="t-ultra">Toutes</td></tr><tr><th scope="row">Relief lointain</th><td class="t-leger">Non</td><td class="t-normal">Oui</td><td class="t-ultra">Oui</td></tr></tbody></table></div>
+</section>
+</main>
+<footer class="pied grain">
+<div class="rang"><strong class="nom">Noc-Bag.</strong><a class="bouton noir" href="installation.html">Rejoindre le serveur <span aria-hidden="true">→</span></a></div>
+<div class="fin"><span>Minecraft 1.21.1 / NeoForge / Whitelist</span><span>Site de joueurs, sans lien avec Mojang ni Microsoft</span><a href="#contenu">Retour en haut ↑</a></div>
+</footer>
+</body>
+</html>

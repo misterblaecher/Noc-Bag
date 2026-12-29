@@ -1,0 +1,12 @@
+{
+  "serveur": "A:/MinecraftServers/Noc-Bag",
+  "sauvegardes": "A:/MinecraftServers/Noc-Bag/ftbbackups3",
+  "dimensions": {
+    "minecraft:overworld": "Monde principal",
+    "aeroworld:aeroworld": "Îles célestes",
+    "northstar:moon": "Lune",
+    "northstar:mars": "Mars",
+    "northstar:venus": "Vénus",
+    "northstar:mercury": "Mercure"
+  }
+}

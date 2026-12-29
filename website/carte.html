@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://api.mcsrvstat.us; base-uri 'none'; form-action 'none'">
+<title>Carte du monde, Noc-Bag</title>
+<meta name="description" content="Carte interactive du monde de Noc-Bag, dessinée à partir de la dernière sauvegarde.">
+<meta name="theme-color" content="#cf171b">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/commun.js" defer></script>
+<script src="assets/js/carte.js" defer></script>
+</head>
+<body class="page-carte">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre">
+<a class="marque" href="index.html" aria-label="Noc-Bag, accueil"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#cf171b" d="M1 0h1v1h-1z"/><path fill="#cf171b" d="M2 0h1v1h-1z"/><path fill="#cf171b" d="M3 0h1v1h-1z"/><path fill="#cf171b" d="M4 0h1v1h-1z"/><path fill="#cf171b" d="M5 0h1v1h-1z"/><path fill="#cf171b" d="M6 0h1v1h-1z"/><path fill="#cf171b" d="M0 1h1v1h-1z"/><path fill="#cf171b" d="M1 1h1v1h-1z"/><path fill="#cf171b" d="M2 1h1v1h-1z"/><path fill="#cf171b" d="M3 1h1v1h-1z"/><path fill="#cf171b" d="M4 1h1v1h-1z"/><path fill="#cf171b" d="M5 1h1v1h-1z"/><path fill="#cf171b" d="M6 1h1v1h-1z"/><path fill="#cf171b" d="M7 1h1v1h-1z"/><path fill="#cf171b" d="M0 2h1v1h-1z"/><path fill="#cf171b" d="M1 2h1v1h-1z"/><path fill="#d0c3a9" d="M2 2h1v1h-1z"/><path fill="#d0c3a9" d="M3 2h1v1h-1z"/><path fill="#d0c3a9" d="M4 2h1v1h-1z"/><path fill="#d0c3a9" d="M5 2h1v1h-1z"/><path fill="#cf171b" d="M6 2h1v1h-1z"/><path fill="#cf171b" d="M7 2h1v1h-1z"/><path fill="#cf171b" d="M0 3h1v1h-1z"/><path fill="#171614" d="M1 3h1v1h-1z"/><path fill="#171614" d="M2 3h1v1h-1z"/><path fill="#171614" d="M3 3h1v1h-1z"/><path fill="#171614" d="M4 3h1v1h-1z"/><path fill="#171614" d="M5 3h1v1h-1z"/><path fill="#171614" d="M6 3h1v1h-1z"/><path fill="#cf171b" d="M7 3h1v1h-1z"/><path fill="#cf171b" d="M0 4h1v1h-1z"/><path fill="#cf171b" d="M1 4h1v1h-1z"/><path fill="#171614" d="M2 4h1v1h-1z"/><path fill="#d0c3a9" d="M3 4h1v1h-1z"/><path fill="#d0c3a9" d="M4 4h1v1h-1z"/><path fill="#171614" d="M5 4h1v1h-1z"/><path fill="#cf171b" d="M6 4h1v1h-1z"/><path fill="#cf171b" d="M7 4h1v1h-1z"/><path fill="#cf171b" d="M0 5h1v1h-1z"/><path fill="#cf171b" d="M1 5h1v1h-1z"/><path fill="#fffaf0" d="M2 5h1v1h-1z"/><path fill="#171614" d="M3 5h1v1h-1z"/><path fill="#171614" d="M4 5h1v1h-1z"/><path fill="#fffaf0" d="M5 5h1v1h-1z"/><path fill="#cf171b" d="M6 5h1v1h-1z"/><path fill="#cf171b" d="M7 5h1v1h-1z"/><path fill="#cf171b" d="M0 6h1v1h-1z"/><path fill="#cf171b" d="M1 6h1v1h-1z"/><path fill="#fffaf0" d="M2 6h1v1h-1z"/><path fill="#fffaf0" d="M3 6h1v1h-1z"/><path fill="#fffaf0" d="M4 6h1v1h-1z"/><path fill="#fffaf0" d="M5 6h1v1h-1z"/><path fill="#cf171b" d="M6 6h1v1h-1z"/><path fill="#cf171b" d="M7 6h1v1h-1z"/><path fill="#cf171b" d="M1 7h1v1h-1z"/><path fill="#cf171b" d="M2 7h1v1h-1z"/><path fill="#fffaf0" d="M3 7h1v1h-1z"/><path fill="#fffaf0" d="M4 7h1v1h-1z"/><path fill="#cf171b" d="M5 7h1v1h-1z"/><path fill="#cf171b" d="M6 7h1v1h-1z"/></svg><span>NOC-BAG<i>.</i></span></a>
+<button class="menu mono" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+<nav id="navigation" aria-label="Navigation principale"><ul><li><a class="mono" href="installation.html">Installer</a></li><li><a class="mono" href="encyclopedie.html">Encyclopédie</a></li><li><a class="mono" href="carte.html" aria-current="page">Carte</a></li><li><a class="mono" href="espace.html">Espace</a></li><li><a class="mono" href="regles.html">Règles</a></li></ul></nav>
+<a class="plein" href="#" data-discord hidden>DISCORD ↗</a>
+</header>
+<main id="contenu">
+<div class="entete-carte"><h1 class="geant">La carte.</h1><p id="date" class="mono"></p></div>
+<div class="salle">
+<canvas tabindex="0" role="application" aria-label="Carte du monde. Flèches pour se déplacer, plus et moins pour zoomer."></canvas>
+<div class="tiroir" hidden>
+<label id="choix"><span class="mono">Dimension</span><select id="dimension"></select></label>
+<div id="lieux"><h2 class="sr">Bases et lieux</h2><ul></ul></div>
+</div>
+<div class="commandes"><button type="button" id="plus" aria-label="Zoomer">+</button><button type="button" id="moins" aria-label="Dézoomer">−</button><button type="button" id="tout" aria-label="Voir toute la carte">⤢</button></div>
+<p class="releve">X 0   Z 0</p>
+<div class="vide" hidden><h2>Aucun relevé.</h2><p>La carte apparaîtra après la première sauvegarde du monde. En attendant, voici le point de départ : X 0, Z 0.</p></div>
+</div>
+</main>
+<footer class="pied grain">
+<div class="rang"><strong class="nom">Noc-Bag.</strong><a class="bouton noir" href="installation.html">Rejoindre le serveur <span aria-hidden="true">→</span></a></div>
+<div class="fin"><span>Minecraft 1.21.1 / NeoForge / Whitelist</span><span>Site de joueurs, sans lien avec Mojang ni Microsoft</span><a href="#contenu">Retour en haut ↑</a></div>
+</footer>
+</body>
+</html>
