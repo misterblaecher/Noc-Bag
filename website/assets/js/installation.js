@@ -5,3 +5,18 @@
   addEventListener('hashchange', viser);
   document.querySelector('.choix').addEventListener('change', (e) => history.replaceState(null, '', `#${e.target.id}`));
 })();
+
+const empreinte = document.querySelector('[data-empreinte]');
+const bouton = empreinte.querySelector('button');
+bouton.hidden = false;
+bouton.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(empreinte.querySelector('strong').textContent);
+    bouton.textContent = 'Copiée';
+  } catch {
+    bouton.textContent = 'Ctrl+C';
+    const selection = window.getSelection();
+    selection.selectAllChildren(empreinte.querySelector('strong'));
+  }
+  setTimeout(() => { bouton.textContent = 'Copier'; }, 2200);
+});
