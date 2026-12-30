@@ -1,6 +1,8 @@
 {
   "serveur": "A:/MinecraftServers/Noc-Bag",
-  "sauvegardes": "A:/MinecraftServers/Noc-Bag/ftbbackups3",
+  "dossierCarte": "A:/MinecraftServers/Noc-Bag/carte-web",
+  "depot": "https://github.com/misterblaecher/Noc-Bag.git",
+  "brancheCarte": "carte",
   "dimensions": {
     "minecraft:overworld": "Monde principal",
     "aeroworld:aeroworld": "Îles célestes",

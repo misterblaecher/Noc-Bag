@@ -1,0 +1,124 @@
+{
+  "format": 1,
+  "serveur": {
+    "nom": "Noc-Bag",
+    "adresse": "192.168.195.81:25566",
+    "empreinte": "88f29fc3b8bd4212dea57e04fbf083e700370ff0adaa8a5df94c05de02fdae18",
+    "pack": "q452n4p"
+  },
+  "discord": "",
+  "versions": {
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.269",
+    "neoforgeSha256": "",
+    "automodpack": "5.0.0-rc.3",
+    "automodpackSha512": "6e06b9c7537beec62da1cc5e1cb7a10db8dab1899049f5144d45b8b484009a6ea8585f2fc9558db33d5ba09d0c9349b8530168310cfd872e30c19b3bebf62f0e",
+    "espaceDisqueMo": 3000
+  },
+  "profils": [
+    {
+      "id": "leger",
+      "nom": "Léger",
+      "usage": "Performance",
+      "texte": "PC portable ou machine ancienne. Priorité à la fluidité.",
+      "memoire": 4,
+      "conseilleDes": 0,
+      "groupes": [
+        "leger"
+      ],
+      "aVerifier": [
+        "Léger coché",
+        "Normal décoché",
+        "Ultra décoché"
+      ],
+      "options": {
+        "renderDistance": 6,
+        "simulationDistance": 5,
+        "renderClouds": false,
+        "graphicsMode": 0,
+        "particles": 2
+      },
+      "note": ""
+    },
+    {
+      "id": "normal",
+      "nom": "Normal",
+      "usage": "Équilibre",
+      "texte": "La plupart des PC. Le relief se voit au loin.",
+      "memoire": 6,
+      "conseilleDes": 10,
+      "groupes": [
+        "normal"
+      ],
+      "aVerifier": [
+        "Léger décoché",
+        "Normal coché",
+        "Ultra décoché"
+      ],
+      "options": {
+        "renderDistance": 10,
+        "simulationDistance": 6,
+        "renderClouds": "fast",
+        "graphicsMode": 1,
+        "particles": 1
+      },
+      "note": "Le relief lointain se dessine petit à petit. Les premières minutes sont plus lentes."
+    },
+    {
+      "id": "ultra",
+      "nom": "Ultra",
+      "usage": "Immersion",
+      "texte": "Bonne carte graphique. Grande distance et shader.",
+      "memoire": 8,
+      "conseilleDes": 24,
+      "groupes": [
+        "normal",
+        "ultra"
+      ],
+      "aVerifier": [
+        "Léger décoché",
+        "Normal coché",
+        "Ultra coché"
+      ],
+      "options": {
+        "renderDistance": 16,
+        "simulationDistance": 8,
+        "renderClouds": true,
+        "graphicsMode": 1,
+        "particles": 0
+      },
+      "note": "Le shader demande une vraie carte graphique. Si le jeu rame, repasse en Normal."
+    }
+  ],
+  "launcher": {
+    "version": "1.0.0"
+  },
+  "actualites": [
+    {
+      "date": "2026-12-30",
+      "titre": "Le launcher arrive.",
+      "texte": "Il installe NeoForge et AutoModpack, règle ton profil et ajoute le serveur à ta liste. Il ne te demande jamais ton mot de passe : la connexion se fait dans le launcher Minecraft officiel."
+    },
+    {
+      "date": "2026-12-29",
+      "titre": "Trois profils, le même jeu.",
+      "texte": "Léger, Normal et Ultra changent seulement l’affichage. Tu peux en changer quand tu veux, sans perdre ta progression."
+    }
+  ],
+  "mods": [
+    {
+      "date": "2026-12-29",
+      "ajoutes": [
+        "JEI 19.76.1",
+        "Xaero’s World Map 1.47.0",
+        "Sable x Xaero Maps 1.4.2",
+        "Iris 1.8.14-beta.1 (Ultra)",
+        "Complementary Unbound r5.10.1 (Ultra)"
+      ],
+      "modifies": [
+        "Sodium 0.8.15"
+      ],
+      "retires": []
+    }
+  ]
+}

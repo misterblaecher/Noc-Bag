@@ -1,0 +1,17 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "nocbag_carte"
+version = "1.0.0"
+displayName = "Noc-Bag : carte du site"
+authors = "Noc-Bag"
+description = '''Commande /carte : dessine le monde exploré et le publie sur le site.'''
+
+[[dependencies.nocbag_carte]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "SERVER"

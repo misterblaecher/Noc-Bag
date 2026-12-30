@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noc-Bag Launcher</title>
+<link rel="stylesheet" href="style.css">
+<script src="blocs3d.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="barre" data-tauri-drag-region>
+  <div class="marque" data-tauri-drag-region><img src="img/lion.svg" alt="" width="30" height="30" data-tauri-drag-region><span data-tauri-drag-region>NOC-BAG<i>.</i></span></div>
+  <nav aria-label="Écrans">
+    <button type="button" data-ecran="jouer" aria-current="page">Jouer</button>
+    <button type="button" data-ecran="profil">Profil</button>
+    <button type="button" data-ecran="journal">Journal</button>
+    <button type="button" data-ecran="reglages">Réglages</button>
+  </nav>
+  <div class="liens" role="group" aria-label="Sur le site">
+    <button type="button" data-ouvrir="carte">Carte <span aria-hidden="true">↗</span></button>
+    <button type="button" data-ouvrir="encyclopedie">Encyclopédie <span aria-hidden="true">↗</span></button>
+    <button type="button" data-ouvrir="discord" class="plein" hidden>Discord <span aria-hidden="true">↗</span></button>
+  </div>
+  <div class="fenetre" role="group" aria-label="Fenêtre">
+    <button type="button" data-fenetre="minimize" aria-label="Réduire"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h10"/></svg></button>
+    <button type="button" data-fenetre="toggleMaximize" aria-label="Agrandir ou restaurer"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5h9v9h-9z"/></svg></button>
+    <button type="button" data-fenetre="close" aria-label="Fermer"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9"/></svg></button>
+  </div>
+</header>
+
+<main>
+<section id="jouer" class="affiche grain" aria-labelledby="t-jouer">
+  <div class="surtitre mono"><span>Noc-Bag / Minecraft moddé</span><span id="edition"></span></div>
+  <div class="mots">
+    <p class="accroche">De l’atelier à l’orbite.</p>
+    <h1 class="geant" id="t-jouer" tabindex="-1" aria-label="Noc-Bag"><span>Noc</span><span>Bag.</span></h1>
+    <p class="accroche">Assemble. Décolle.<br>Conquiers.</p>
+  </div>
+  <div class="figure" data-figure="decollage" data-angle="-0.62" aria-hidden="true"><canvas></canvas></div>
+  <div class="tourner" role="group" aria-label="Orienter l’illustration"><span class="mono">Tourner<br>le modèle</span><button type="button" data-tour="-1" aria-label="Tourner à gauche">↶</button><button type="button" data-tour="1" aria-label="Tourner à droite">↷</button><button type="button" data-recentrer aria-label="Revenir à la vue de départ">⌖</button></div>
+
+  <div class="quai">
+    <div class="repos" id="repos">
+      <dl class="releves">
+        <div class="large"><dt class="mono">Serveur</dt><dd><span class="voyant" id="voyant" aria-hidden="true"></span><span id="serveur" role="status">Lecture…</span></dd></div>
+        <div><dt class="mono">Joueurs</dt><dd id="joueurs">—</dd></div>
+        <div><dt class="mono">Profil</dt><dd><button type="button" class="souligne" data-ecran="profil" id="profil-actif">—</button></dd></div>
+      </dl>
+      <button type="button" class="bouton geant-bouton" id="action"><span id="action-texte">…</span><span aria-hidden="true">→</span></button>
+    </div>
+    <div class="travail" id="travail" hidden>
+      <div class="ligne-travail"><p id="etape" role="status"></p><p class="mono" id="compte"></p></div>
+      <div class="blocs" id="blocs" role="progressbar" aria-label="Avancement" aria-valuemin="0" aria-valuemax="100"></div>
+      <p class="mono petit">Tu peux fermer le launcher : il reprendra ici.</p>
+    </div>
+    <div class="panne" id="panne" role="alert" hidden>
+      <div><h2 id="panne-titre"></h2><p><span id="panne-quoi"></span> <b id="panne-action"></b></p></div>
+      <div class="rang"><button type="button" class="bouton" id="reessayer">Réessayer</button><button type="button" class="contour" id="panne-aide" hidden></button><button type="button" class="contour" id="panne-fermer">Fermer</button></div>
+    </div>
+  </div>
+  <p class="note" id="note" role="status" hidden></p>
+</section>
+
+<section id="profil" class="page" aria-labelledby="t-profil" hidden>
+  <div class="titre"><h1 id="t-profil" tabindex="-1">Choisis<br>ton profil.</h1><p id="pc"></p></div>
+  <fieldset class="choix"><legend class="sr">Profil graphique</legend><div class="cartes" id="cartes"></div></fieldset>
+  <p class="avis" id="profil-note"></p>
+</section>
+
+<section id="journal" class="page" aria-labelledby="t-journal" hidden>
+  <div class="titre"><h1 id="t-journal" tabindex="-1">Quoi<br>de neuf ?</h1><p id="fraicheur"></p></div>
+  <div class="duo"><div><h2 class="mono">Actualités</h2><ol class="fil" id="actualites"></ol></div><div><h2 class="mono">Changements de mods</h2><ol class="fil" id="changements"></ol></div></div>
+</section>
+
+<section id="reglages" class="page" aria-labelledby="t-reglages" hidden>
+  <div class="titre"><h1 id="t-reglages" tabindex="-1">Réglages.</h1><p id="version"></p></div>
+  <div class="reglages">
+    <div class="reglage"><div><h2><label for="memoire">Mémoire du jeu</label></h2><p id="memoire-texte"></p></div><div class="commande"><button type="button" class="carre" id="moins" aria-label="Moins de mémoire">−</button><output id="memoire-valeur" for="memoire"></output><button type="button" class="carre" id="plus" aria-label="Plus de mémoire">+</button><input type="range" id="memoire" min="2" step="1"><button type="button" class="contour" id="memoire-conseil">Valeur du profil</button></div></div>
+    <div class="reglage"><div><h2>Dossier du jeu</h2><p class="chemin" id="dossier"></p></div><div class="commande"><button type="button" class="contour" data-ouvrir="dossier">Ouvrir</button><button type="button" class="contour" id="changer-dossier">Changer</button></div></div>
+    <div class="reglage"><div><h2>Réparer</h2><p>Relit chaque fichier installé et remplace ceux qui sont abîmés. Tes réglages et tes mondes restent.</p></div><div class="commande"><button type="button" class="contour" id="reparer">Réparer</button></div></div>
+    <div class="reglage"><div><h2>Journaux</h2><p>À envoyer à un admin si quelque chose bloque.</p></div><div class="commande"><button type="button" class="contour" data-ouvrir="journaux">Ouvrir les journaux</button></div></div>
+    <div class="reglage"><div><h2>Désinstaller</h2><p>Retire le jeu, NeoForge et le profil Noc-Bag. Tes autres profils Minecraft ne bougent pas.</p></div><div class="commande"><button type="button" class="contour danger" id="desinstaller">Désinstaller</button></div></div>
+  </div>
+  <p class="avis" id="reglages-note" role="status" hidden></p>
+</section>
+</main>
+
+<dialog id="guide" aria-labelledby="t-guide">
+  <h2 id="t-guide">Dernière étape,<br>dans Minecraft.</h2>
+  <ol class="etapes">
+    <li><div><b>Appuie sur Jouer dans le launcher officiel.</b><p>Le profil Noc-Bag doit être choisi, à gauche du bouton.</p></div></li>
+    <li><div><b>Ouvre Multijoueur, puis Noc-Bag.</b><p>Le serveur est déjà dans ta liste. Il faut être sur la whitelist.</p></div></li>
+    <li><div><b>AutoModpack propose d’installer les mods. Vérifie les groupes, puis accepte.</b><ul id="groupes"></ul></div></li>
+    <li><div><b>Relance le jeu quand il le demande.</b><p>C’est normal, et seulement pour cette première fois.</p></div></li>
+  </ol>
+  <button type="button" class="bouton" id="guide-fermer">C’est compris</button>
+</dialog>
+
+<dialog id="confirmer" aria-labelledby="t-confirmer">
+  <h2 id="t-confirmer">Tout<br>démonter ?</h2>
+  <p>Le jeu, NeoForge et le profil Noc-Bag seront supprimés de ce PC.</p>
+  <label class="case"><input type="checkbox" id="tout"> <span>Supprimer aussi mes mondes, captures et schémas. C’est définitif.</span></label>
+  <div class="rang"><button type="button" class="bouton" id="confirmer-non">Annuler</button><button type="button" class="contour danger" id="confirmer-oui">Désinstaller</button></div>
+</dialog>
+</body>
+</html>

@@ -316,6 +316,12 @@
    "nom": "Create: Guardian-Shooter",
    "role": "Visée automatique pour les canons montés, avec des filtres pour choisir les cibles. Fonctionne aussi sur les vaisseaux d'Aeronautics.",
    "essai": "Protège l'entrée de ta base avec un canon automatique."
+  },
+  "nocbag_carte": {
+   "cat": "admin",
+   "nom": "Carte du site",
+   "role": "Ajoute la commande /carte, qui dessine le monde exploré et le publie sur ce site.",
+   "cote": "serveur"
   }
  }
 }

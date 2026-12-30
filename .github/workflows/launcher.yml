@@ -1,0 +1,66 @@
+# Teste le launcher sous Windows et fabrique l'installateur.
+# À la main : onglet Actions > Launcher > Run workflow, puis télécharge « installateur » en bas de la page.
+# Pour publier : crée une étiquette launcher-v1.0.0, l'installateur arrive dans Releases.
+name: Launcher
+
+on:
+  workflow_dispatch:
+  push:
+    tags: [launcher-v*]
+    branches: [main]
+    paths: [launcher/**, website/launcher.json, .github/workflows/launcher.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: launcher-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: launcher
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            launcher/target
+          key: launcher-${{ hashFiles('launcher/Cargo.lock') }}
+      - name: Installer Rust
+        run: rustup toolchain install stable --profile minimal && rustup default stable
+      - name: Scénarios dans un faux .minecraft
+        run: cargo test --locked -p noyau
+      - name: Première installation avec les vrais fichiers
+        run: cargo test --locked -p noyau reel -- --ignored
+      - name: Fabriquer l'installateur
+        run: npx --yes @tauri-apps/cli@2.13.1 build --bundles nsis
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installateur
+          path: launcher/target/release/bundle/nsis/*-setup.exe
+          if-no-files-found: error
+
+  publier:
+    if: startsWith(github.ref, 'refs/tags/launcher-v')
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: installateur
+      - name: Créer la publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" ./*-setup.exe --repo "$GITHUB_REPOSITORY" --title "Noc-Bag Launcher ${GITHUB_REF_NAME#launcher-v}" --notes "Télécharge le fichier .exe et ouvre-le."

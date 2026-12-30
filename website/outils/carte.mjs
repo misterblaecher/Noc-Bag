@@ -1,12 +1,16 @@
 #!/usr/bin/env node
-// Dessine la carte du site à partir de la dernière sauvegarde du monde.
-//   node outils/carte.mjs                     dernière sauvegarde FTB Backups
-//   node outils/carte.mjs "chemin/vers.zip"   une sauvegarde précise
-//   node outils/carte.mjs "chemin/world"      un dossier monde (serveur éteint)
-// Seules les régions modifiées depuis le dernier passage sont redessinées.
+// Dessine la carte du site et la publie.
+//   node outils/carte.mjs                       monde du serveur en cours, sans publier
+//   node outils/carte.mjs --publier             même chose, puis envoi sur le site
+//   node outils/carte.mjs "chemin/sauvegarde.zip"   depuis une sauvegarde ou un autre dossier monde
+//   node outils/carte.mjs --mesurer             donne seulement le carré exploré
+// La carte est un carré centré sur le point d'apparition. Son bord passe par le point le plus
+// éloigné où un joueur est allé. Seules les régions modifiées sont redessinées.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { Zip } from './lib/zip.mjs';
 import { lireNbt, extraire } from './lib/nbt.mjs';
@@ -14,28 +18,19 @@ import { encoder, decoder } from './lib/png.mjs';
 import { faireCouleur, melange, EAU } from './lib/couleurs.mjs';
 
 const ici = path.dirname(fileURLToPath(import.meta.url));
-const sortie = path.join(path.dirname(ici), 'carte');
 const lireJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 const config = lireJson(path.join(ici, 'config.json'));
 const couleur = faireCouleur(lireJson(path.join(ici, 'couleurs-mods.json'), {}));
-const COTE = 512, VERSION = 2;
+const COTE = 512, VERSION = 3;
+const options = new Set(process.argv.slice(2).filter((a) => a.startsWith('--')));
+const depot = path.resolve(config.dossierCarte), sortie = path.join(depot, 'carte');
+try { os.setPriority(os.constants.priority.PRIORITY_BELOW_NORMAL); } catch { /* priorité inchangée */ }
 
 function trouverSource() {
-  if (process.argv[2]) return path.resolve(process.argv[2]);
-  const zips = [];
-  const visiter = (d) => {
-    for (const e of fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }) : []) {
-      const f = path.join(d, e.name);
-      if (e.isDirectory()) visiter(f);
-      else if (e.name.endsWith('.zip')) zips.push([fs.statSync(f).mtimeMs, f]);
-    }
-  };
-  visiter(config.sauvegardes);
-  if (!zips.length) {
-    console.error(`Aucune sauvegarde trouvée dans ${config.sauvegardes}.\nLance le serveur, joue un peu et attends la première sauvegarde, ou donne le chemin d'un monde.`);
-    process.exit(1);
-  }
-  return zips.sort((a, b) => b[0] - a[0])[0][1];
+  const donne = process.argv.slice(2).find((a) => !a.startsWith('--'));
+  const source = path.resolve(donne ?? path.join(config.serveur, 'world'));
+  if (!fs.existsSync(source)) { console.error(`Monde introuvable : ${source}`); process.exit(1); }
+  return source;
 }
 
 /** Donne la liste des fichiers de région, qu'ils soient dans un zip ou un dossier. */
@@ -65,21 +60,43 @@ function dimensionDe(f) {
   return { id, x: +m[4], z: +m[5] };
 }
 
+const COMPLET = /(features|initialize_light|light|spawn|full)$/;
+
+/** Rectangle des chunks où un joueur est passé (InhabitedTime > 0), ou null. */
+function explorer(b, rx, rz) {
+  let r = null;
+  for (let c = 0; c < 1024 && b.length >= 8192; c++) {
+    const o = b.readUIntBE(c * 4, 3) * 4096;
+    if (!o || o + 5 > b.length) continue;
+    const type = b[o + 4], n = b.readUInt32BE(o);
+    if (!DECOMPRESSER[type] || o + 4 + n > b.length) continue;
+    try {
+      const d = DECOMPRESSER[type](b.subarray(o + 5, o + 4 + n)), k = d.indexOf('InhabitedTime');
+      if (k < 0 || d.readBigInt64BE(k + 13) <= 0n) continue;
+    } catch { continue; }
+    const x = rx * 32 + (c & 31), z = rz * 32 + (c >> 5);
+    r = r ? [Math.min(r[0], x), Math.min(r[1], z), Math.max(r[2], x + 1), Math.max(r[3], z + 1)] : [x, z, x + 1, z + 1];
+  }
+  return r;
+}
+
 const DECOMPRESSER = { 1: zlib.gunzipSync, 2: zlib.inflateSync, 3: (b) => b };
 
-function dessinerRegion(b) {
+function dessinerRegion(b, rx, rz, carre) {
   const rgba = new Uint8Array(COTE * COTE * 4), haut = new Int16Array(COTE * COTE).fill(-32768);
   const teinte = new Int32Array(COTE * COTE).fill(-1), fond = new Uint8Array(COTE * COTE);
   let vus = 0;
   for (let c = 0; c < 1024 && b.length >= 8192; c++) {
     const o = b.readUIntBE(c * 4, 3) * 4096;
     if (!o || o + 5 > b.length) continue;
+    const mx = (rx * 32 + (c & 31)) * 16, mz = (rz * 32 + (c >> 5)) * 16;
+    if (mx < carre[0] || mz < carre[1] || mx >= carre[2] || mz >= carre[3]) continue;
     const n = b.readUInt32BE(o), type = b[o + 4];
     if (!DECOMPRESSER[type] || o + 4 + n > b.length) continue;
     let t;
     try { t = lireNbt(DECOMPRESSER[type](b.subarray(o + 5, o + 4 + n))); } catch { continue; }
     const surface = t.Heightmaps?.WORLD_SURFACE;
-    if (!surface || (t.Status && !/full$/.test(t.Status))) continue;
+    if (!surface || (t.Status && !COMPLET.test(t.Status))) continue;
     const longs = surface.length / 8, bas = t.yPos * 16;
     const bits = { 32: 8, 37: 9, 43: 10, 52: 12 }[longs] ?? 9;
     const ocean = t.Heightmaps.OCEAN_FLOOR, sections = new Map();
@@ -123,13 +140,6 @@ function dessinerRegion(b) {
   return rgba;
 }
 
-/** Rectangle réellement dessiné d'une région, en coordonnées du monde. */
-function cadrer(rgba, x, z) {
-  let a = COTE, b = COTE, c = 0, d = 0;
-  for (let v = 0, o = 3; v < COTE; v++) for (let u = 0; u < COTE; u++, o += 4) if (rgba[o]) { a = Math.min(a, u); c = Math.max(c, u + 1); b = Math.min(b, v); d = Math.max(d, v + 1); }
-  return [x * COTE + a, z * COTE + b, x * COTE + c, z * COTE + d];
-}
-
 /** Réduit quatre images en une, pour les vues éloignées. */
 function assembler(dossier, niveau, x, z) {
   const out = new Uint8Array(COTE * COTE * 4), demi = COTE / 2;
@@ -151,57 +161,108 @@ function assembler(dossier, niveau, x, z) {
   return out;
 }
 
-const source = trouverSource(), debut = Date.now();
-console.log(`Source : ${source}`);
-const monde = ouvrir(source);
-const fEtat = path.join(ici, '.etat-carte.json');
+const source = trouverSource(), debut = Date.now(), monde = ouvrir(source);
+const niveau = lireNbt(zlib.gunzipSync(monde.octets('level.dat'))).Data;
+const fEtat = path.join(depot, 'etat.json');
 let etat = lireJson(fEtat, {});
-if (etat.version !== VERSION || !fs.existsSync(path.join(sortie, 'index.json'))) etat = { version: VERSION, regions: {}, cadres: {} };
+if (etat.version !== VERSION) etat = { version: VERSION, explore: {}, regions: {} };
 
-const dims = new Map(), touches = new Map();
-let faites = 0, gardees = 0;
-const aFaire = monde.regions.map((f) => ({ f, d: dimensionDe(f) })).filter((r) => r.d && r.d.id in config.dimensions);
-for (const { f, d } of aFaire) {
-  const nomDim = d.id.replace(/[:/]/g, '_'), dossier = path.join(sortie, nomDim), cle = `${d.x},${d.z}`;
-  const fichier = path.join(dossier, '0', `${d.x}_${d.z}.png`), marque = monde.empreinte(f);
-  if (!dims.has(d.id)) { dims.set(d.id, { dossier: nomDim, tuiles: [], cadres: [] }); touches.set(d.id, new Set()); }
-  if (etat.regions[f] === marque) {
-    if (fs.existsSync(fichier)) { dims.get(d.id).tuiles.push(cle); dims.get(d.id).cadres.push(etat.cadres[f]); gardees++; }
-    continue;
+// 1. Jusqu'où les joueurs sont-ils allés, dans chaque dimension ?
+const dims = new Map();
+for (const f of monde.regions) {
+  const d = dimensionDe(f);
+  if (!d || !(d.id in config.dimensions)) continue;
+  const marque = monde.empreinte(f);
+  if (etat.explore[f]?.[0] !== marque) {
+    let octets;
+    try { octets = monde.octets(f); } catch { continue; } // fichier occupé : on garde le relevé précédent
+    etat.explore[f] = [marque, explorer(octets, d.x, d.z)];
   }
-  const rgba = dessinerRegion(monde.octets(f));
-  etat.regions[f] = marque;
-  if (!rgba) continue;
-  fs.mkdirSync(path.dirname(fichier), { recursive: true });
-  fs.writeFileSync(fichier, encoder(rgba, COTE, COTE));
-  dims.get(d.id).tuiles.push(cle);
-  dims.get(d.id).cadres.push(etat.cadres[f] = cadrer(rgba, d.x, d.z));
-  touches.get(d.id).add(cle);
-  if (++faites % 10 === 0) console.log(`  ${faites + gardees} régions sur ${aFaire.length}`);
+  if (!dims.has(d.id)) dims.set(d.id, { fichiers: [], vu: null });
+  const e = dims.get(d.id), r = etat.explore[f][1];
+  e.fichiers.push({ f, d });
+  if (r) e.vu = e.vu ? [Math.min(e.vu[0], r[0]), Math.min(e.vu[1], r[1]), Math.max(e.vu[2], r[2]), Math.max(e.vu[3], r[3])] : r;
 }
 
-const index = { rendu: new Date(fs.statSync(source).mtimeMs).toISOString(), cote: COTE, dimensions: [] };
+/** Carré en blocs, aligné sur les chunks. Hors du monde principal, il est centré sur la zone visitée. */
+function carreDe(id, vu) {
+  const [a, b, c, d] = vu.map((v) => v * 16);
+  const [x, z] = id === 'minecraft:overworld' ? [niveau.SpawnX, niveau.SpawnZ] : [(a + c) / 2, (b + d) / 2];
+  const r = Math.max(x - a, c - x, z - b, d - z);
+  const bas = (v) => Math.floor(v / 16) * 16, haut = (v) => Math.ceil(v / 16) * 16;
+  return { centre: [Math.round(x), Math.round(z)], rayon: Math.ceil(r), carre: [bas(x - r), bas(z - r), haut(x + r), haut(z + r)] };
+}
+
+if (options.has('--mesurer')) {
+  const vu = dims.get('minecraft:overworld')?.vu;
+  if (!vu) { console.error('Aucun joueur n’a encore exploré ce monde.'); process.exit(1); }
+  const { centre, rayon } = carreDe('minecraft:overworld', vu);
+  console.log(`CARRE ${centre[0]} ${centre[1]} ${rayon}`);
+  process.exit(0);
+}
+
+// 2. Dessin des régions qui touchent le carré.
+const index = { rendu: (fs.statSync(source).isDirectory() ? new Date() : fs.statSync(source).mtime).toISOString(), cote: COTE, dimensions: [] };
+let faites = 0, gardees = 0;
 for (const [id, nom] of Object.entries(config.dimensions)) {
-  const d = dims.get(id);
-  if (!d?.tuiles.length) continue;
-  const niveaux = [d.tuiles.sort()];
-  let modif = touches.get(id);
-  while (niveaux.at(-1).length > 1 && niveaux.length < 6) {
+  const dim = dims.get(id);
+  if (!dim?.vu) continue;
+  const { centre, rayon, carre } = carreDe(id, dim.vu), nomDim = id.replace(/[:/]/g, '_'), dossier = path.join(sortie, nomDim);
+  console.log(`» ${nom} : carré de ${(carre[2] - carre[0]).toLocaleString('fr-FR')} blocs de côté.`);
+  const tuiles = [];
+  let modif = new Set();
+  for (const { f, d } of dim.fichiers) {
+    const zone = [d.x * COTE, d.z * COTE, (d.x + 1) * COTE, (d.z + 1) * COTE];
+    const coupe = [Math.max(zone[0], carre[0]), Math.max(zone[1], carre[1]), Math.min(zone[2], carre[2]), Math.min(zone[3], carre[3])];
+    if (coupe[0] >= coupe[2] || coupe[1] >= coupe[3]) continue;
+    const cle = `${d.x},${d.z}`, fichier = path.join(dossier, '0', `${d.x}_${d.z}.png`), marque = `${monde.empreinte(f)}|${coupe}`;
+    const deja = etat.regions[f];
+    if (deja?.[0] === marque && (!deja[1] || fs.existsSync(fichier))) { if (deja[1]) { tuiles.push(cle); gardees++; } continue; }
+    let rgba;
+    try { rgba = dessinerRegion(monde.octets(f), d.x, d.z, carre); } catch { if (fs.existsSync(fichier)) tuiles.push(cle); continue; }
+    etat.regions[f] = [marque, Boolean(rgba)];
+    if (!rgba) continue;
+    fs.mkdirSync(path.dirname(fichier), { recursive: true });
+    fs.writeFileSync(fichier, encoder(rgba, COTE, COTE));
+    tuiles.push(cle); modif.add(cle); faites++;
+  }
+  if (!tuiles.length) continue;
+  const niveaux = [tuiles.sort()];
+  while (niveaux.at(-1).length > 1 && niveaux.length < 7) {
     const parent = (t) => t.split(',').map((v) => Math.floor(v / 2)).join(',');
     const n = niveaux.length, liste = [...new Set(niveaux.at(-1).map(parent))].sort();
     if (liste.length === niveaux.at(-1).length) break;
     modif = new Set([...modif].map(parent));
-    fs.mkdirSync(path.join(sortie, d.dossier, String(n)), { recursive: true });
+    fs.mkdirSync(path.join(dossier, String(n)), { recursive: true });
     for (const t of liste) {
-      const [x, z] = t.split(',').map(Number), f = path.join(sortie, d.dossier, String(n), `${x}_${z}.png`);
-      if (modif.has(t) || !fs.existsSync(f)) fs.writeFileSync(f, encoder(assembler(path.join(sortie, d.dossier), n, x, z), COTE, COTE));
+      const [x, z] = t.split(',').map(Number), f = path.join(dossier, String(n), `${x}_${z}.png`);
+      if (modif.has(t) || !fs.existsSync(f)) fs.writeFileSync(f, encoder(assembler(dossier, n, x, z), COTE, COTE));
     }
     niveaux.push(liste);
   }
-  index.dimensions.push({ id, nom, dossier: d.dossier, bornes: d.cadres.reduce((m, c) => [Math.min(m[0], c[0]), Math.min(m[1], c[1]), Math.max(m[2], c[2]), Math.max(m[3], c[3])]), niveaux });
+  index.dimensions.push({ id, nom, dossier: nomDim, centre, rayon, bornes: carre, niveaux });
 }
-if (!index.dimensions.length) { console.error('Aucune région exploitable dans cette sauvegarde.'); process.exit(1); }
-fs.mkdirSync(sortie, { recursive: true });
+if (!index.dimensions.length) { console.error('Aucun joueur n’a encore exploré ce monde.'); process.exit(1); }
 fs.writeFileSync(path.join(sortie, 'index.json'), JSON.stringify(index));
 fs.writeFileSync(fEtat, JSON.stringify(etat));
-console.log(`${faites} régions dessinées, ${gardees} inchangées, en ${((Date.now() - debut) / 1000).toFixed(1)} s.\nPublie le dossier « carte » avec GitHub Desktop pour mettre le site à jour.`);
+console.log(`» ${faites} régions dessinées, ${gardees} inchangées, en ${((Date.now() - debut) / 1000).toFixed(1).replace('.', ',')} s.`);
+
+// 3. Envoi sur la branche « carte » : un seul commit, remplacé à chaque fois, pour ne pas alourdir le dépôt.
+if (options.has('--publier')) {
+  const git = (...a) => execFileSync('git', ['-C', depot, '-c', 'user.name=Carte Noc-Bag', '-c', 'user.email=carte@noc-bag.invalid', '-c', 'core.autocrlf=false', ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 15 * 60000 }).trim();
+  try {
+    if (!fs.existsSync(path.join(depot, '.git'))) git('init', '--quiet');
+    fs.mkdirSync(path.join(depot, '.github', 'workflows'), { recursive: true });
+    fs.copyFileSync(path.join(ici, 'publier-carte.yml'), path.join(depot, '.github', 'workflows', 'publier-carte.yml'));
+    git('add', '-A', 'carte', '.github');
+    const arbre = git('write-tree'), commit = git('commit-tree', arbre, '-m', `Carte du ${new Date(index.rendu).toLocaleString('fr-FR')}`);
+    git('update-ref', `refs/heads/${config.brancheCarte}`, commit);
+    console.log('» Envoi vers GitHub…');
+    git('push', '--force', '--quiet', config.depot, `${commit}:refs/heads/${config.brancheCarte}`);
+    git('update-ref', `refs/remotes/origin/${config.brancheCarte}`, commit);
+    console.log('» Carte envoyée. Le site est à jour dans une à deux minutes.');
+  } catch (e) {
+    console.error(`» Envoi impossible : ${String(e.stderr || e.message).trim().split('\n').at(-1)}`);
+    process.exit(2);
+  }
+}

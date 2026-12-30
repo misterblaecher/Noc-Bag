@@ -46,6 +46,7 @@
     }
     ctx.strokeStyle = '#f1e7d2';
     ctx.lineWidth = 2;
+    if (dim) ctx.strokeRect(X(dim.bornes[0]), Z(dim.bornes[1]), (dim.bornes[2] - dim.bornes[0]) * vue.e, (dim.bornes[3] - dim.bornes[1]) * vue.e);
     ctx.beginPath();
     const ox = X(0), oz = Z(0);
     ctx.moveTo(ox - 11, oz); ctx.lineTo(ox + 11, oz); ctx.moveTo(ox, oz - 11); ctx.lineTo(ox, oz + 11);

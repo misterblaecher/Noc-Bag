@@ -1,0 +1,17 @@
+# Présent sur la branche « carte » : une nouvelle carte relance la publication du site depuis main.
+name: Carte
+
+on:
+  push:
+    branches: [carte]
+
+permissions:
+  actions: write
+
+jobs:
+  relancer:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run site.yml --ref main --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
