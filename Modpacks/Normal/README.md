@@ -1,1 +1,1 @@
-Profil Normal de Noc-Bag pour Minecraft 1.21.1 et NeoForge. Ce dossier complète le pack de base AutoModpack. Les réglages de options-profil.txt sont à reporter dans options.txt ou dans les paramètres vidéo du jeu.
+Profil Normal de Noc-Bag pour Minecraft 1.21.1 et NeoForge. Le fichier mods.sha1 contient les 60 mods du profil complet et leurs empreintes SHA-1. AutoModpack télécharge les fichiers à la connexion. Les réglages de options-profil.txt sont à reporter dans options.txt ou dans les paramètres vidéo du jeu.
